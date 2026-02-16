@@ -11,13 +11,13 @@ PACKAGECONFIG:append = " editline"
 inherit systemd update-rc.d
 
 do_install:append() {
-    if ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'true', 'false', d)}; then
-        install -d ${D}${systemd_system_unitdir}
-        install -m0644 ${WORKDIR}/nftables.service ${D}${systemd_system_unitdir}
-    else
-        install -d ${D}${INIT_D_DIR}
-        install -m0755 ${WORKDIR}/nftables.init ${D}${INIT_D_DIR}/nftables
-    fi
+    install -d ${D}${systemd_system_unitdir}
+    install -m0644 ${WORKDIR}/nftables.service ${D}${systemd_system_unitdir}
+
+    install -d ${D}${INIT_D_DIR}
+    install -m0755 ${WORKDIR}/nftables.init ${D}${INIT_D_DIR}/nftables
+
+    install -d ${D}${sysconfdir}
     install -m0644 ${WORKDIR}/nftables.conf ${D}${sysconfdir}/
 }
 
